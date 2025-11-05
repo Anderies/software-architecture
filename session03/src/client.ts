@@ -4,6 +4,11 @@ import { PetAnimalFactory } from "./abstractfactory/PetAnimalFactory";
 import { FactoryProvider } from "./abstractfactory/FactoryProvider";
 import { Nano } from "./prototype/Nano";
 import { Ford } from "./prototype/Ford";
+import { CarDirector } from "./builder/CarDirector";
+import { MotorCycleBuilder } from "./builder/MotorCycleBuilder";
+import { MotorcycleDirector } from "./builder/MotorcycleDirector";
+import { CarBuilder } from "./builder/CarBuilder";
+import { Vehicle } from "./builder/Vehicle";
 
 /* Variation 1: direct factories */
 main();
@@ -16,7 +21,24 @@ function main(): void {
   // const client3 = new Client3(new WildAnimalFactory());
   // client3.demoVariation3();
 
-  demoPrototype();
+  // demoPrototype();
+  demoBuilder();
+}
+
+function demoBuilder(): void {
+  console.log("*** Builder Pattern ***");
+
+  // Build a Car
+  const carBuilder = new CarBuilder("Ford");
+  const carDirector = new CarDirector();
+  const car: Vehicle = carDirector.instruct(carBuilder);
+  car.showProduct();
+
+  // Build a Motorcycle
+  const bikeBuilder = new MotorCycleBuilder("Honda");
+  const bikeDirector = new MotorcycleDirector();
+  const bike: Vehicle = bikeDirector.instruct(bikeBuilder);
+  bike.showProduct();
 }
 
 function demoVariation1(): void {
