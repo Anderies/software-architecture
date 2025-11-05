@@ -1,0 +1,73 @@
+@startuml Adapter Design Pattern
+
+' Title
+title Adapter Design Pattern - Media Player Example
+
+' Interfaces
+interface MediaPlayer {
+  + play(audioType: string, fileName: string): void
+}
+
+' Adaptee Classes
+class Mp4Player {
+  + playMp4(fileName: string): void
+}
+
+class VlcPlayer {
+  + playVlc(fileName: string): void
+}
+
+' Adapter Class
+class MediaAdapter {
+  - mp4Player?: Mp4Player
+  - vlcPlayer?: VlcPlayer
+  - audioType: string
+  + constructor(audioType: string)
+  + play(audioType: string, fileName: string): void
+}
+
+' Client Class
+class AudioPlayer {
+  - adapter?: MediaAdapter
+  + play(audioType: string, fileName: string): void
+}
+
+' Relationships
+MediaPlayer <|.. MediaAdapter : implements
+MediaPlayer <|.. AudioPlayer : implements
+MediaAdapter o--> Mp4Player : uses
+MediaAdapter o--> VlcPlayer : uses
+AudioPlayer ..> MediaAdapter : creates
+
+' Notes
+note right of MediaAdapter
+  **Adapter Pattern**
+  Converts incompatible interfaces
+  of Mp4Player and VlcPlayer to
+  match the MediaPlayer interface
+  
+  Handles: MP4, VLC formats
+end note
+
+note right of AudioPlayer
+  **Client**
+  - Handles MP3 natively
+  - Delegates MP4/VLC to MediaAdapter
+  - Rejects unsupported formats (e.g., AVI)
+end note
+
+note left of Mp4Player
+  **Adaptee**
+  Existing library with
+  incompatible method:
+  playMp4()
+end note
+
+note left of VlcPlayer
+  **Adaptee**
+  Existing library with
+  incompatible method:
+  playVlc()
+end note
+
+@enduml
