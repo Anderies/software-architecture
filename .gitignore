@@ -1,0 +1,2 @@
+# Or use wildcard pattern to ignore all node_modules
+**/node_modules/
